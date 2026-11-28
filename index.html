@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1324">
+  <meta name="description" content="Smart Learn brings games and chat together in one responsive app.">
+  <title>Smart Learn</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="home" aria-label="Smart Learn home">
+        <span class="brand-mark">SL</span>
+        <span><strong>SMART LEARN</strong><small>Play · Learn · Connect</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="hero"><span>✦</span> Hero Run</button>
+        <button class="nav-item" data-view="snake"><span>▦</span> Nokia Snake</button>
+        <button class="nav-item" data-action="open-chat"><span>◉</span> Kakarot Chat</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span>Local game progress is saved on this device</span>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">YOUR DIGITAL PLAYGROUND</div>
+          <h1 id="page-title">Welcome to Smart Learn</h1>
+        </div>
+        <button class="top-chat-button" data-action="open-chat">Open Kakarot Chat <span>↗</span></button>
+      </header>
+
+      <main class="page-content">
+        <section class="app-view active" id="home-view">
+          <div class="hero-banner">
+            <div class="banner-copy">
+              <span class="banner-kicker">ONE PLACE. THREE EXPERIENCES.</span>
+              <h2>Play, explore<br>and stay connected.</h2>
+              <p>Continue your Hero Run adventure, take a retro Snake break, or message friends in Kakarot Chat.</p>
+              <button class="banner-button" data-view="hero">Continue Hero Run <span>→</span></button>
+            </div>
+            <div class="banner-orbit" aria-hidden="true"><span>SL</span><i></i><b></b></div>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow">SMART LEARN HUB</span><h2>Your apps</h2></div>
+            <span class="section-note">Choose where to go</span>
+          </div>
+
+          <div class="app-grid">
+            <article class="app-card game-card">
+              <div class="app-icon hero-icon">✦</div>
+              <div class="card-meta"><span>3D ADVENTURE</span><span class="live-dot">READY</span></div>
+              <h3>Hero Run</h3>
+              <p>Continue the Three.js time-travel platform adventure with saved campaign progress.</p>
+              <button data-view="hero" class="card-button">Open game <span>→</span></button>
+            </article>
+            <article class="app-card snake-card">
+              <div class="app-icon snake-icon">▦</div>
+              <div class="card-meta"><span>CLASSIC ARCADE</span><span class="live-dot">READY</span></div>
+              <h3>Nokia Snake</h3>
+              <p>A simple retro snake game with keyboard and touch controls, score and best-score saving.</p>
+              <button data-view="snake" class="card-button">Play Snake <span>→</span></button>
+            </article>
+            <article class="app-card chat-card">
+              <div class="app-icon chat-icon">◉</div>
+              <div class="card-meta"><span>FIREBASE CHAT</span><span class="live-dot">CONNECTED APP</span></div>
+              <h3>Kakarot Chat</h3>
+              <p>Open your existing Firebase chat inside Smart Learn. A local PIN gate appears before chat access.</p>
+              <button data-action="open-chat" class="card-button">Open chat <span>→</span></button>
+            </article>
+          </div>
+
+          <div class="info-strip">
+            <span class="info-symbol">i</span>
+            <p>Smart Learn is the shared home for these apps. Your existing Hero Run campaign save and Kakarot Firebase account remain separate.</p>
+          </div>
+        </section>
+
+        <section class="app-view game-view" id="hero-view">
+          <div class="view-toolbar">
+            <div><span class="eyebrow">THREE.JS ADVENTURE</span><h2>Hero Run</h2></div>
+            <button class="toolbar-chat" data-action="open-chat">Open chat while playing <span>↗</span></button>
+          </div>
+          <div class="frame-wrap">
+            <iframe id="hero-frame" title="Hero Run game" loading="lazy" allow="fullscreen; autoplay"></iframe>
+          </div>
+          <p class="below-note">Your game is paused when the chat overlay opens. It resumes only when it was running before you opened chat.</p>
+        </section>
+
+        <section class="app-view" id="snake-view">
+          <div class="view-toolbar">
+            <div><span class="eyebrow">RETRO ARCADE</span><h2>Nokia Snake</h2></div>
+            <button class="toolbar-chat" data-action="open-chat">Open chat <span>↗</span></button>
+          </div>
+          <div class="snake-layout">
+            <div class="snake-board-card">
+              <div class="snake-scorebar">
+                <div><small>SCORE</small><strong id="snake-score">0</strong></div>
+                <div><small>BEST</small><strong id="snake-best">0</strong></div>
+                <span id="snake-status">READY</span>
+              </div>
+              <canvas id="snake-canvas" width="480" height="480" aria-label="Nokia Snake game board"></canvas>
+              <div class="snake-actions">
+                <button id="snake-start" class="banner-button">Start game</button>
+                <button id="snake-pause" class="soft-button">Pause</button>
+              </div>
+            </div>
+            <div class="snake-side">
+              <div class="tip-card"><span class="tip-number">01</span><h3>How to play</h3><p>Guide the snake to the food. Each food item increases your score and makes the snake longer.</p></div>
+              <div class="tip-card"><span class="tip-number">02</span><h3>Controls</h3><p>Use arrow keys or WASD on a keyboard. On a phone, swipe on the board or use the direction pad.</p></div>
+              <div class="direction-pad" aria-label="Snake direction controls">
+                <button data-dir="up" aria-label="Up">↑</button>
+                <div><button data-dir="left" aria-label="Left">←</button><button data-dir="down" aria-label="Down">↓</button><button data-dir="right" aria-label="Right">→</button></div>
+              </div>
+            </div>
+          </div>
+          <p class="below-note">Snake pauses automatically while Kakarot Chat is open, without resetting your current round.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <section id="pin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <div class="modal-panel pin-panel">
+      <div class="lock-symbol">⌑</div>
+      <span class="eyebrow">PRIVATE CHAT ACCESS</span>
+      <h2 id="pin-title">Set your chat PIN</h2>
+      <p id="pin-description">Create a passcode with at least 6 characters. It is stored as a salted PBKDF2 hash, not as plain text.</p>
+      <form id="pin-form">
+        <label id="pin-current-wrap" class="field-wrap hidden">Current passcode<input id="pin-current" type="password" autocomplete="current-password" minlength="6" maxlength="64"></label>
+        <label id="pin-new-wrap" class="field-wrap">New passcode<input id="pin-new" type="password" autocomplete="new-password" minlength="6" maxlength="64"></label>
+        <label id="pin-confirm-wrap" class="field-wrap">Confirm passcode<input id="pin-confirm" type="password" autocomplete="new-password" minlength="6" maxlength="64"></label>
+        <p id="pin-error" class="form-error" role="alert"></p>
+        <button class="banner-button full-button" type="submit" id="pin-submit">Save PIN and open chat</button>
+        <button class="text-button" type="button" id="pin-cancel">Cancel</button>
+      </form>
+      <p class="fine-print">This is an on-device access gate, not a replacement for Google sign-in or Firebase security rules.</p>
+    </div>
+  </section>
+
+  <section id="chat-modal" class="chat-modal hidden" role="dialog" aria-modal="true" aria-label="Kakarot Chat overlay">
+    <header class="chat-modal-bar">
+      <div><span class="chat-status"></span><strong>Kakarot Chat</strong><small>Smart Learn overlay</small></div>
+      <div class="chat-modal-actions">
+        <button type="button" id="change-pin-button">Change PIN</button>
+        <button type="button" id="lock-session-button">Lock session</button>
+        <button type="button" id="close-chat-button" class="close-chat">Close ✕</button>
+      </div>
+    </header>
+    <iframe id="chat-frame" title="Kakarot Chat" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
+
+  <script type="module" src="./src/smartlearn.js"></script>
+</body>
+</html>
