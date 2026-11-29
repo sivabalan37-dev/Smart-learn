@@ -8,8 +8,8 @@
   --panel-soft: #172740;
   --line: rgba(173, 199, 230, .14);
   --muted: #8fa3bd;
-  --mint: #8ce6bd;
-  --gold: #ffd47d;
+  --mint: #20aaa5;
+  --gold: #f5b83d;
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: #0b1324; }
@@ -19,8 +19,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--mint); outl
 .hidden { display: none !important; }
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 244px minmax(0, 1fr); }
 .sidebar { position: sticky; top: 0; height: 100vh; padding: 28px 17px 20px; border-right: 1px solid var(--line); background: #0e192c; display: flex; flex-direction: column; }
-.brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: inherit; padding: 3px 7px 33px; }
-.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; color: #102238; background: linear-gradient(135deg, #a9f1cf, #ffd47d); font-size: 15px; font-weight: 1000; letter-spacing: -.08em; box-shadow: 0 8px 24px rgba(120, 221, 183, .13); }
+.brand { display: flex; align-items: center; text-decoration: none; color: inherit; padding: 3px 7px 33px; }
+.brand-logo { display: block; width: 174px; max-width: 100%; height: auto; border-radius: 9px; background: #fff; }
 .brand strong { display: block; font-size: 13px; letter-spacing: .16em; }
 .brand small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
 .primary-nav { display: grid; gap: 8px; }
@@ -122,7 +122,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--mint); outl
   .app-shell { grid-template-columns: 76px minmax(0, 1fr); }
   .sidebar { padding: 19px 9px 15px; align-items: center; }
   .brand { padding: 0 0 25px; }
-  .brand > span:last-child { display: none; }
+  .brand-logo { width: 48px; }
   .nav-item { justify-content: center; padding: 12px 5px; font-size: 0; }
   .nav-item span { font-size: 19px; }
   .sidebar-bottom { padding: 12px 0 0; justify-content: center; }
