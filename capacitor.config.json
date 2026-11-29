@@ -1,0 +1,9 @@
+{
+  "appId": "com.smartlearn.app",
+  "appName": "Smart Learn",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
