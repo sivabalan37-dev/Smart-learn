@@ -1,38 +1,51 @@
 # Smart Learn
 
-Smart Learn is the shared home for the existing Kakarot Chat and Hero Run projects, plus a Nokia-style Snake game.
+Smart Learn is the shared home for Hero Run, Kakarot Chat, and Nokia Snake.
 
-## Apps in this foundation
+## Apps
 
-- **Hero Run** — imported from [sivabalan37-dev/hero-run-2](https://github.com/sivabalan37-dev/hero-run-2). The Three.js campaign code, tests, and documentation are kept under \`apps/hero-run/\`.
-- **Kakarot Chat** — imported from [sivabalan37-dev/kakarot-chat-](https://github.com/sivabalan37-dev/kakarot-chat-). The browser-first Firebase app and its rules are kept under \`apps/kakarot-chat/\`.
-- **Nokia Snake** — a new local arcade game in \`src/snake.js\`.
-
-The Smart Learn shell provides navigation between the apps. When Kakarot Chat opens over Hero Run or Snake, the active game pauses. On close, a game resumes only if it was running immediately before chat opened. Hero Run campaign progress continues to use the existing game save key and format.
+- **Hero Run** — imported Three.js campaign game under `apps/hero-run/`.
+- **Kakarot Chat** — browser-first Firebase app under `apps/kakarot-chat/`.
+- **Nokia Snake** — touch- and keyboard-controlled arcade game in `src/snake.js`.
 
 ## Run locally
 
-Requires Node.js 20.19+ or 22.12+.
+Requires Node.js 22 or newer.
 
-\`\`\`sh
+```sh
 npm install
 npm test
 npm run build
 npm run dev
-\`\`\`
+```
 
-## Kakarot Chat setup
+## Android app
 
-Kakarot Chat continues to use the existing Firebase project \`kakarot-chat\`. Before deploying Smart Learn, add the final Smart Learn HTTPS hostname to Firebase Authentication's authorized domains. Keep the existing Firestore and Storage rules deployed from \`apps/kakarot-chat/firestore.rules\` and \`apps/kakarot-chat/storage.rules\`.
+Smart Learn uses Capacitor 8 with Android application ID `com.smartlearn.app`.
 
-The passcode screen is a local UI access gate. It uses a random salt and PBKDF2-SHA256 hash stored in localStorage; the passcode itself is not stored. Firebase Google sign-in and Firebase Security Rules remain the actual account/data security boundary. The passcode does not encrypt Firebase messages or replace account authentication.
+Install Android Studio and an Android SDK, then run:
 
-## Features that still need separate implementation
+```sh
+npm install
+npm run android:add
+npm run android:sync
+npm run android:open
+```
 
-- Kakarot Chat's source currently has text messaging, attachments, presence, blocking/reporting, and push setup. It does **not** contain a complete WebRTC voice/video calling flow or signaling service, so calling is not advertised as working in this foundation.
-- Capacitor/Android packaging, native Google sign-in configuration for the Smart Learn application ID, and signed APK release are not included yet.
-- Real phone testing, WebGL performance checks, browser testing of Firebase Google sign-in inside the overlay, and deployment validation are still required.
+The GitHub Actions workflow builds a **debug APK** after the web tests and production build pass. Download the `smart-learn-android-debug` artifact from the successful workflow run. It also uploads the generated Android Studio project. The debug APK is for testing; it is not a signed production release.
 
-## Source notes
+## Kakarot Chat setup and Android limitation
 
-The original project licenses and source notes are retained with the imported app directories. The imported Hero Run status documents describe automated checks, but they also mark real-device playtesting and Android packaging as outstanding. A fresh Smart Learn CI run is required before treating this combined repository as validated.
+Kakarot Chat uses the existing Firebase project `kakarot-chat`. Add the final Smart Learn HTTPS hostname to Firebase Authentication's authorized domains before web deployment. Keep Firestore and Storage rules deployed from `apps/kakarot-chat/firestore.rules` and `apps/kakarot-chat/storage.rules`.
+
+The local passcode is an on-device UI gate, not encryption or a replacement for Firebase authentication and security rules.
+
+**Important:** Firebase Google sign-in inside the Android WebView has not yet been validated. A native Google sign-in integration may be required before Android chat sign-in can be considered production-ready. Voice/video calling is also not implemented as a complete WebRTC feature in the imported chat source.
+
+## Release checks still required
+
+- Test the debug APK on physical Android devices.
+- Validate Hero Run WebGL performance and gameplay.
+- Validate Firebase authentication and chat flows on Android.
+- Configure a protected Android signing key before creating a release APK/AAB.
+- Complete release testing before distribution.
