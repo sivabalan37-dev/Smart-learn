@@ -76,6 +76,16 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
 
+      - name: Print debug signing fingerprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          DEBUG_KEYSTORE="$HOME/.android/debug.keystore"
+          test -s "$DEBUG_KEYSTORE"
+          echo "Debug signing certificate fingerprints for Firebase (com.smartlearn.app):"
+          keytool -list -v -keystore "$DEBUG_KEYSTORE" -storepass android -keypass android -alias androiddebugkey \
+            | grep -E '^(SHA1:|SHA256:)'
+
       - name: Verify debug APK exists
         run: test -s android/app/build/outputs/apk/debug/app-debug.apk
 
