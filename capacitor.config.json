@@ -1,0 +1,9 @@
+{
+  "appId": "com.smartlearn.app",
+  "appName": "Smart Learn",
+  "webDir": "dist",
+  "backgroundColor": "#1d2d53",
+  "android": {
+    "allowMixedContent": false
+  }
+}
