@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title">
+<title id="title">Smart Learn</title>
+<rect width="900" height="900" rx="80" fill="#fff"/>
+<g transform="translate(0 8)">
+<path d="M260 440C225 391 203 338 203 274a247 247 0 0 1 494 0c0 64-22 117-57 166" fill="none" stroke="#20aaa5" stroke-width="30" stroke-linecap="round"/>
+<path d="M450 214 366 345l55-8v185l29 29 29-29V337l55 8z" fill="#f5b83d"/>
+<path d="M146 474c109-10 219 10 304 112 85-102 195-122 304-112l43 42c-133-7-250 24-347 120-97-96-214-127-347-120z" fill="#1d2d53"/>
+<path d="M95 541c132-12 255 20 355 119 100-99 223-131 355-119l38 40c-151-8-279 25-393 128-114-103-242-136-393-128z" fill="#1d2d53"/>
+</g>
+<text x="450" y="824" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="82" font-weight="700" letter-spacing="-3" fill="#1d2d53">Smart <tspan fill="#20aaa5">Learn</tspan></text>
+</svg>
